@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pfizer Strategic BI Dashboard - Q4 2025</title>
+    <!-- Chart.js CDN for interactive graphics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --pfizer-blue: #0000ff;
+            --pfizer-light-blue: #00a9e0;
+            --white: #ffffff;
+            --bg-light: #f0f4f8;
+            --text-main: #2d3436;
+            --up-color: #00b894;
+            --down-color: #d63031;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: var(--pfizer-blue);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .header h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
+        .header p { margin: 5px 0 0 0; font-weight: 300; opacity: 0.9; }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        .kpi-label { font-size: 12px; color: #636e72; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
+        .kpi-value { font-size: 32px; font-weight: 800; color: var(--pfizer-blue); margin-bottom: 5px; }
+        .kpi-trend { font-size: 14px; font-weight: 600; }
+        .trend-up { color: var(--up-color); }
+        .trend-down { color: var(--down-color); }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .chart-box {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            min-height: 350px;
+        }
+
+        .chart-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--pfizer-blue);
+            border-left: 4px solid var(--pfizer-light-blue);
+            padding-left: 10px;
+        }
+
+        .issues-panel {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .issue-card {
+            border-bottom: 1px solid #dfe6e9;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .issue-card:last-child { border-bottom: none; }
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .tag-challenge { background: #ffeaa7; color: #d35400; }
+        .tag-opportunity { background: #55efc4; color: #00b894; }
+        .issue-desc { font-size: 13px; line-height: 1.6; color: #2d3436; }
+
+        @media (max-width: 1200px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>
+            <h1>Pfizer BI Dashboard</h1>
+            <p>Strategic Lens: Q4 2025 Performance & Strategic Pivot Analytics</p>
+        </div>
+        <div style="text-align: right;">
+            <div style="font-size: 12px; opacity: 0.8;">Data Effective: 3 Feb 2026</div>
+            <strong>Student ID: 24122670</strong>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="card">
+            <div class="kpi-label">Q4 Total Revenue</div>
+            <div class="kpi-value">$17.6B</div>
+            <div class="kpi-trend trend-down">▼ 3% Operational YoY</div>
+        </div>
+        <div class="card">
+            <div class="kpi-label">Adj. Diluted EPS</div>
+            <div class="kpi-value">$0.66</div>
+            <div class="kpi-trend trend-up">▲ 5% vs. Q4 '24</div>
+        </div>
+        <div class="card">
+            <div class="kpi-label">Non-COVID Growth</div>
+            <div class="kpi-value">+9%</div>
+            <div class="kpi-trend trend-up">Operational Growth</div>
+        </div>
+        <div class="card">
+            <div class="kpi-label">Net Cost Savings</div>
+            <div class="kpi-value">$7.2B</div>
+            <div class="kpi-trend">Target by End-2026</div>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <!-- Chart 1: Financial Trends -->
+        <div class="chart-box">
+            <div class="chart-title">Quarterly Revenue vs. Adj. EPS (2-Year Trend)</div>
+            <canvas id="mixedChart"></canvas>
+        </div>
+
+        <!-- Chart 2: Product Mix -->
+        <div class="chart-box">
+            <div class="chart-title">Q4 '25 Product Mix ($ Billions)</div>
+            <canvas id="productMixChart"></canvas>
+        </div>
+
+        <!-- Issues Panel -->
+        <div class="issues-panel">
+            <div class="chart-title">Strategic Outlook (Last 90 Days)</div>
+            
+            <div class="issue-card">
+                <span class="tag tag-challenge">2026 PATENT CLIFF</span>
+                <div class="issue-desc"><strong>$1.5B Revenue Compression:</strong> Anticipated generic entry impact for 2026. Cumulative LOE impact projected at $17B by 2030 [11, 12].</div>
+            </div>
+
+            <div class="issue-card">
+                <span class="tag tag-opportunity">OBESITY LEADERSHIP</span>
+                <div class="issue-desc"><strong>PF'3944 Acceleration:</strong> Success in VESPER-3 Phase 2b trial (monthly dosing) supports 10 Phase 3 trial starts in 2026 [13, 14].</div>
+            </div>
+
+            <div class="issue-card">
+                <span class="tag tag-challenge">VALUATION RECOVERY</span>
+                <div class="issue-desc"><strong>Asset Impairments:</strong> $4.4B non-cash charge recorded in Q4 '25 due to development plan shifts (e.g., disitamab vedotin) [15, 16].</div>
+            </div>
+
+            <div class="issue-card">
+                <span class="tag tag-opportunity">AI & PRODUCTIVITY</span>
+                <div class="issue-desc"><strong>1,200+ GPUs Deployed:</strong> Scaling AI across R&D and Manufacturing (Golden Batch) to drive margin expansion [17, 18].</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-layout" style="margin-top: 25px;">
+        <!-- New Chart: Obesity Pipeline Efficacy -->
+        <div class="chart-box" style="grid-column: span 2;">
+            <div class="chart-title">Obesity Efficacy: PF'3944 Weight Loss by Dose (Week 28)</div>
+            <canvas id="obesityChart"></canvas>
+        </div>
+        <div class="card" style="background: var(--pfizer-blue); color: white;">
+            <div class="kpi-label" style="color: white; opacity: 0.7;">Liquidity Milestone</div>
+            <div class="kpi-value" style="color: white;">$1.87B</div>
+            <div class="issue-desc">Expected cash proceeds from exit of ViiV Healthcare investment in Q1 2026 [19].</div>
+        </div>
+    </div>
+
+    <script>
+        // Mixed Chart: Revenue & EPS
+        new Chart(document.getElementById('mixedChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Q1-24', 'Q2-24', 'Q3-24', 'Q4-24', 'Q1-25', 'Q2-25', 'Q3-25', 'Q4-25'],
+                datasets: [{
+                    label: 'Total Revenue ($B)',
+                    data: [14.9, 13.3, 17.7, 17.8, 13.7, 13.3, 16.7, 17.6],
+                    backgroundColor: 'rgba(0, 169, 224, 0.4)',
+                    borderColor: '#00a9e0',
+                    borderWidth: 1,
+                    yAxisID: 'y'
+                }, {
+                    label: 'Adj. EPS ($)',
+                    data: [0.82, 0.60, 1.06, 0.63, 0.92, 0.90, 0.87, 0.66],
+                    type: 'line',
+                    borderColor: '#0000ff',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#0000ff',
+                    pointRadius: 5,
+                    fill: false,
+                    yAxisID: 'y1'
+                }]
+            },
+            options: {
+                responsive: true,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    y: { type: 'linear', position: 'left', title: { display: true, text: 'Revenue ($B)' } },
+                    y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'EPS ($)' } }
+                }
+            }
+        });
+
+        // Product Mix Pie Chart
+        new Chart(document.getElementById('productMixChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Comirnaty', 'Paxlovid', 'Eliquis', 'Prevnar Family', 'Vyndaqel Family', 'Oncology/Other'],
+                datasets: [{
+                    data: [2.27, 0.22, 2.02, 1.71, 1.69, 9.69],
+                    backgroundColor: ['#0000ff', '#00a9e0', '#55efc4', '#ffeaa7', '#fab1a0', '#dfe6e9']
+                }]
+            },
+            options: {
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } }
+            }
+        });
+
+        // Obesity Pipeline Chart
+        new Chart(document.getElementById('obesityChart'), {
+            type: 'bar',
+            data: {
+                labels: ['3.2mg Monthly (Actual)', '4.8mg Monthly (Actual)', '9.6mg Monthly (Predicted High Dose)'],
+                datasets: [{
+                    label: '% Weight Loss (Placebo Adjusted)',
+                    data: [10.0, 12.3, 15.8],
+                    backgroundColor: ['#b2bec3', '#00a9e0', '#0000ff'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                scales: { x: { reverse: true, title: { display: true, text: '% Weight Reduction vs Placebo' } } },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            afterBody: function() { return 'Trial: VESPER-3 (Phase 2b)'; }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
